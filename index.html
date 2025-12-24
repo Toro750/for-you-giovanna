@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Giovanna 🎄</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Snow */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  font-size: 1em;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  z-index: 2;
+}
+
+.slide {
+  display: none;
+  animation: fade 1.2s ease;
+}
+
+.slide.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.btn {
+  margin-top: 25px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  background: #ffb703;
+  color: #000;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Flower */
+.flower {
+  margin: 40px auto 0;
+  width: 120px;
+  height: 120px;
+  position: relative;
+  cursor: pointer;
+}
+
+.petal {
+  width: 40px;
+  height: 60px;
+  background: #ff6f91;
+  border-radius: 50%;
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  transform-origin: bottom center;
+  opacity: 0;
+}
+
+.center {
+  width: 30px;
+  height: 30px;
+  background: #ffd166;
+  border-radius: 50%;
+  position: absolute;
+  top: 45px;
+  left: 45px;
+  opacity: 0;
+}
+
+.flower.bloom .petal {
+  animation: bloom 1s forwards;
+}
+
+.flower.bloom .center {
+  animation: pop 0.5s forwards 0.8s;
+}
+
+@keyframes bloom {
+  to { opacity: 1; }
+}
+
+@keyframes pop {
+  to { opacity: 1; }
+}
+
+.p1 { transform: rotate(0deg) translateY(-25px); }
+.p2 { transform: rotate(60deg) translateY(-25px); }
+.p3 { transform: rotate(120deg) translateY(-25px); }
+.p4 { transform: rotate(180deg) translateY(-25px); }
+.p5 { transform: rotate(240deg) translateY(-25px); }
+.p6 { transform: rotate(300deg) translateY(-25px); }
+
+.footer {
+  margin-top: 20px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h1>Hey Giovanna 🎄</h1>
+    <p>
+      I know you’re tired.  
+      I know you carry so much every day.  
+      <br><br>
+      Even when the world doesn’t pause for you…  
+      **you still show up. And that matters.**
+    </p>
+    <button class="btn" onclick="nextSlide()">Next ✨</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h1>You are truly special 💫</h1>
+    <p>
+      Caring for others.  
+      Putting responsibilities before rest.  
+      Being strong even when you feel unseen.
+      <br><br>
+      Giovanna, your heart is rare.  
+      **You deserve love just as much as you give it.**
+    </p>
+    <button class="btn" onclick="nextSlide()">A small gift 🎁</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h1>Merry Christmas, Giovanna 🌷</h1>
+    <p>
+      This is for you.  
+      A quiet moment. A gentle reminder.  
+      <br><br>
+      Tap the flower 💖
+    </p>
+
+    <div class="flower" onclick="bloom()">
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="petal p4"></div>
+      <div class="petal p5"></div>
+      <div class="petal p6"></div>
+      <div class="center"></div>
+    </div>
+
+    <div class="footer">
+      You are seen. You are appreciated. ✨
+    </div>
+  </div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+
+function nextSlide() {
+  slides[current].classList.remove('active');
+  current++;
+  slides[current].classList.add('active');
+}
+
+function bloom() {
+  document.querySelector('.flower').classList.add('bloom');
+}
+
+/* Snow generator */
+for (let i = 0; i < 40; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = 5 + Math.random() * 5 + "s";
+  snow.style.fontSize = 10 + Math.random() * 15 + "px";
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
